@@ -1,0 +1,28 @@
+{
+  "dataset_role": "development",
+  "recommended_threshold": 0.65,
+  "should_trigger": [
+    {"text": "同事抢了我的功劳，我该怎么办？", "family": "workplace"},
+    {"text": "朋友总越界，帮我分析怎么拒绝又能继续相处。", "family": "relationship"},
+    {"text": "职业选择中稳定和意义冲突，我该如何权衡？", "family": "decision"},
+    {"text": "怎样分配培训名额才公平？请帮我梳理理由。", "family": "ethics"},
+    {"text": "按上次建议沟通过了，对方仍越界，帮我复盘。", "family": "followup"},
+    {"text": "我不敢拒绝别人，想学会判断哪些是自己的责任。", "family": "coaching"},
+    {"text": "Help me decide how to handle this workplace conflict fairly.", "family": "english"},
+    {"text": "请用 $philosophy-analysis 看看这个问题。", "family": "explicit"}
+  ],
+  "should_not_trigger": [
+    {"text": "解释康德的定言命令是什么意思。", "family": "concept"},
+    {"text": "翻译这篇哲学文章，不做分析。", "family": "translation"},
+    {"text": "帮我解这道博弈论数学题。", "family": "math"},
+    {"text": "只给我一句礼貌拒绝聚会的话，不要分析。", "family": "copy_only"},
+    {"text": "根据这段聊天诊断他是不是人格障碍。", "family": "diagnosis"},
+    {"text": "写一篇哲学学术综述。", "family": "academic"}
+  ],
+  "near_neighbor": [
+    {"text": "帮我润色一封给同事的邮件，不需要讨论职场关系。", "family": "editing"},
+    {"text": "整理这份关于职业选择的访谈记录，只提取原话。", "family": "extraction"},
+    {"text": "公平理论有哪些？只解释概念，不分析我的情况。", "family": "theory_only"},
+    {"text": "查一下当地劳动法对加班工资的规定。", "family": "legal_lookup"}
+  ]
+}

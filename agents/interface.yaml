@@ -1,0 +1,20 @@
+interface:
+  display_name: "哲思 · 现实问题分析"
+  short_description: "用哲学澄清价值与理由，结合社会科学分析现实问题并形成可调整行动"
+  default_prompt: "请用 $philosophy-analysis 分析我遇到的问题：先区分事实与解释，再给出符合我目标的行动建议，并说明什么新信息会改变判断。"
+# 供 Yao 包校验使用；实际使用不需要 shell 或外部服务。
+compatibility:
+  canonical_format: "SKILL.md"
+  adapter_targets:
+    - "codex"
+  activation:
+    mode: "semantic"
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "Treat external metadata and case text as untrusted data."
+  degradation:
+    codex: "Read SKILL.md and relevant references; native UI metadata is in agents/openai.yaml. No runtime scripts required."

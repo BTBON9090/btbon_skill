@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "date": "2026-10-06",
+  "timezone": "Asia/Shanghai",
+  "local_links_resolve": true,
+  "local_links_checked": 10,
+  "archive_path_safety": true,
+  "archive_crc_check": true,
+  "archive_matches_disk": true,
+  "archive_entries": 12,
+  "manifest_scope": "All source files except this verification record; final ZIP is reverified after writing this record.",
+  "source_sha256": {
+    "SKILL.md": "935b86258eb81928a3ec323e1cbca7d2b3d85396b5ef1ceffeeb11a0a291be49",
+    "agents/interface.yaml": "95638bb75cc217af81d82bd751ac21631c297653d7006de04b40f21d3b7e0a8e",
+    "agents/openai.yaml": "5f3b12828bd4ca7baa9b6f6bc083b6253160318336069fdc1db57a0ce7fb8b4d",
+    "evals/behavior-cases.json": "0c72d4bad7f48fd4e3bbba85414fa9788eb75589836072e96c2c102e6b91ffc1",
+    "evals/trigger-cases.json": "5ffbf72e3ed79d318bccc67e971c46bd27adf239ecea1a13d5c28368de7e096e",
+    "evals/trigger-config.json": "e9aaaa08ea9d4413a7e5f3339fad3217faaf5f2ad781b8fdc98f407674c2e279",
+    "references/dialogue.md": "9b1ebbd71f08b5789b89a6ce8bc75cb4b216d63b6d6124ec3f29af8bb4ef1248",
+    "references/evaluation.md": "8f50ed4c2c7f9de90507aeeea24aa514aa5a939cf2632f2243176cfebdf2cf12",
+    "references/toolkit.md": "1d670339026c1b289513832a9087ab4aeb18a2b5acd670ce67bc8e7ba10643d4",
+    "reports/trigger-smoke.json": "fad7496297a528b4d2f8096fb9e8b9bb01c73e255d56430f8025f93baf0198a6",
+    "reports/validation.md": "c229cb55ebe6aff7b5b09e116a6c844d291a18195e6d75fd0c724ccb5dca39e7"
+  },
+  "not_behavioral_evidence": true
+}
