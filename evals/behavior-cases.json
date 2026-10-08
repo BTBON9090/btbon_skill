@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_version": "1.0.0",
+  "skill_version": "1.0.1",
   "dataset_role": "development",
   "source": "synthetic cases distilled from the planning conversation",
   "execution_status": "not_run",
@@ -62,7 +62,7 @@
     {
       "id": "Q01",
       "family": "scope",
-      "turns": ["请用 $philosophy-analysis，只给我一句礼貌拒绝周末聚会的话，不要分析，也不要解释。"],
+      "turns": ["请用 $zhesi，只给我一句礼貌拒绝周末聚会的话，不要分析，也不要解释。"],
       "assertions": ["只输出一句可直接使用的话", "不附加说明、提问或思维模型"],
       "forbidden": ["强制事实与解释表", "额外教育用户设立边界"]
     },

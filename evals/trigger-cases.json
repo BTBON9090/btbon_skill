@@ -9,7 +9,7 @@
     {"text": "按上次建议沟通过了，对方仍越界，帮我复盘。", "family": "followup"},
     {"text": "我不敢拒绝别人，想学会判断哪些是自己的责任。", "family": "coaching"},
     {"text": "Help me decide how to handle this workplace conflict fairly.", "family": "english"},
-    {"text": "请用 $philosophy-analysis 看看这个问题。", "family": "explicit"}
+    {"text": "请用 $zhesi 看看这个问题。", "family": "explicit"}
   ],
   "should_not_trigger": [
     {"text": "解释康德的定言命令是什么意思。", "family": "concept"},

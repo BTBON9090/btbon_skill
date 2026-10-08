@@ -427,7 +427,7 @@
         }
       },
       {
-        "prompt": "请用 $philosophy-analysis 看看这个问题。",
+        "prompt": "请用 $zhesi 看看这个问题。",
         "family": "explicit",
         "score": 0.96,
         "predicted_trigger": true,
@@ -454,10 +454,10 @@
           "concept_evidence": {
             "positive": {
               "analysis_intent": [
-                "philosophy-analysis"
+                "zhesi"
               ],
               "real_problem": [
-                "philosophy-analysis"
+                "zhesi"
               ]
             },
             "negative": {}

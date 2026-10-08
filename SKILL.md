@@ -1,11 +1,11 @@
 ---
-name: philosophy-analysis
+name: zhesi
 description: "用哲学与社会科学分析现实困惑，澄清事实、解释、价值取舍与行动；适用于职场冲突、人际关系与边界、职业和人生选择、公平与责任争议，以及相关多轮复盘和思维训练。Analyze real-life dilemmas, relationships, workplace conflict and value trade-offs to support decisions. 不因哲学关键词自动接管纯概念讲解、学术综述、翻译、单句话术、数学题或专业诊断。"
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
-# 哲思 · 现实问题分析
+# zhesi
 
 帮助用户形成有根据、符合其价值、能行动且可修正的判断，并逐步学会独立分析。哲学贯穿概念、证据、价值和责任的检验；现实因果仍须接受证据检验。“关键结构”是当前最影响解释和行动的关系，不宣称发现唯一终极本质。
 
