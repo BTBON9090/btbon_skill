@@ -780,8 +780,7 @@ function Guide({
           }
         />
         <p>
-          在 BTDESIGN
-          仓库根目录运行命令，把路径替换为业务项目的绝对路径；包含空格时加引号，输出目录使用尚未生成过报告的位置。然后在「迁移现有代码」中打开生成的
+          在合集仓库的 <code>skills/btdesign-system/</code> 目录运行命令。把示例路径替换为业务项目的绝对路径，路径包含空格时加引号。选择新的报告目录，然后在「迁移现有代码」中打开生成的
           migration-report.json，按「可评估替换」「需补齐能力」「暂无对应」等状态筛选处理。
         </p>
         <Notice>
@@ -840,7 +839,7 @@ function Guide({
         </p>
         <a
           className="text-link"
-          href="https://github.com/BTBON9090/btdesign-system/blob/main/docs/architecture.md"
+          href="https://github.com/BTBON9090/btbon_skill/blob/main/skills/btdesign-system/docs/architecture.md"
           target="_blank"
           rel="noreferrer"
         >
@@ -883,7 +882,7 @@ function Guide({
       <CodeBlock
         label="Terminal"
         code={
-          'git clone https://github.com/BTBON9090/btdesign-system.git\ncd btdesign-system\nnpm ci\nnpm run dev'
+          'git clone https://github.com/BTBON9090/btbon_skill.git\ncd btbon_skill/skills/btdesign-system\nnpm ci\nnpm run dev'
         }
       />
       <h2>3. 将交付包接入已有项目</h2>

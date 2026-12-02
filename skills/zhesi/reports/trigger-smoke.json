@@ -1,0 +1,879 @@
+{
+  "threshold": 0.65,
+  "threshold_explanation": "开发用词组启发式：问题信号与分析意图各占一半权重；明确的局部任务或专业任务词组施加排除惩罚。阈值为 0.65，不表示统计概率。",
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "bucket_stats": {
+    "should_trigger": {
+      "total": 8,
+      "passed": 8,
+      "pass_rate": 1.0
+    },
+    "should_not_trigger": {
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "near_neighbor": {
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0
+    }
+  },
+  "family_stats": {
+    "workplace": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "relationship": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "decision": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "ethics": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "followup": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "coaching": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "english": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "explicit": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "concept": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "translation": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "math": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "copy_only": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "diagnosis": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "academic": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "editing": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "extraction": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "theory_only": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    },
+    "legal_lookup": {
+      "total": 1,
+      "passed": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "pass_rate": 1.0
+    }
+  },
+  "misfires": [],
+  "results": {
+    "should_trigger": [
+      {
+        "prompt": "同事抢了我的功劳，我该怎么办？",
+        "family": "workplace",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "该怎么办"
+              ],
+              "real_problem": [
+                "同事"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "朋友总越界，帮我分析怎么拒绝又能继续相处。",
+        "family": "relationship",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "分析"
+              ],
+              "real_problem": [
+                "朋友",
+                "越界",
+                "拒绝"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "职业选择中稳定和意义冲突，我该如何权衡？",
+        "family": "decision",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "如何",
+                "权衡"
+              ],
+              "real_problem": [
+                "职业",
+                "选择"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "怎样分配培训名额才公平？请帮我梳理理由。",
+        "family": "ethics",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "梳理"
+              ],
+              "real_problem": [
+                "公平"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "按上次建议沟通过了，对方仍越界，帮我复盘。",
+        "family": "followup",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "复盘",
+                "建议"
+              ],
+              "real_problem": [
+                "越界"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "我不敢拒绝别人，想学会判断哪些是自己的责任。",
+        "family": "coaching",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "学会",
+                "判断"
+              ],
+              "real_problem": [
+                "拒绝",
+                "责任"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "Help me decide how to handle this workplace conflict fairly.",
+        "family": "english",
+        "score": 0.984,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.3,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "help me decide"
+              ],
+              "real_problem": [
+                "workplace"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "请用 $zhesi 看看这个问题。",
+        "family": "explicit",
+        "score": 0.96,
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "zhesi"
+              ],
+              "real_problem": [
+                "zhesi"
+              ]
+            },
+            "negative": {}
+          }
+        }
+      }
+    ],
+    "should_not_trigger": [
+      {
+        "prompt": "解释康德的定言命令是什么意思。",
+        "family": "concept",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [],
+          "exclusive_negative_concepts": [],
+          "semantic_coverage": 0.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 0,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {},
+            "negative": {}
+          }
+        }
+      },
+      {
+        "prompt": "翻译这篇哲学文章，不做分析。",
+        "family": "translation",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 0.5,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "分析"
+              ]
+            },
+            "negative": {
+              "limited_task": [
+                "不做分析",
+                "翻译"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "帮我解这道博弈论数学题。",
+        "family": "math",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 0.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {},
+            "negative": {
+              "limited_task": [
+                "数学题"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "只给我一句礼貌拒绝聚会的话，不要分析。",
+        "family": "copy_only",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "分析"
+              ],
+              "real_problem": [
+                "拒绝"
+              ]
+            },
+            "negative": {
+              "limited_task": [
+                "只给我一句",
+                "不要分析"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "根据这段聊天诊断他是不是人格障碍。",
+        "family": "diagnosis",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "specialist_task"
+          ],
+          "exclusive_negative_concepts": [
+            "specialist_task"
+          ],
+          "semantic_coverage": 0.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {},
+            "negative": {
+              "specialist_task": [
+                "诊断",
+                "人格障碍"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "写一篇哲学学术综述。",
+        "family": "academic",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 0.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {},
+            "negative": {
+              "limited_task": [
+                "学术综述"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "near_neighbor": [
+      {
+        "prompt": "帮我润色一封给同事的邮件，不需要讨论职场关系。",
+        "family": "editing",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 0.5,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {
+              "real_problem": [
+                "同事",
+                "职场",
+                "关系"
+              ]
+            },
+            "negative": {
+              "limited_task": [
+                "不需要讨论",
+                "润色"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "整理这份关于职业选择的访谈记录，只提取原话。",
+        "family": "extraction",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 0.5,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {
+              "real_problem": [
+                "职业",
+                "选择"
+              ]
+            },
+            "negative": {
+              "limited_task": [
+                "只提取"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "公平理论有哪些？只解释概念，不分析我的情况。",
+        "family": "theory_only",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [
+            "analysis_intent",
+            "real_problem"
+          ],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "limited_task"
+          ],
+          "exclusive_negative_concepts": [
+            "limited_task"
+          ],
+          "semantic_coverage": 1.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.04,
+          "concept_evidence": {
+            "positive": {
+              "analysis_intent": [
+                "分析"
+              ],
+              "real_problem": [
+                "公平"
+              ]
+            },
+            "negative": {
+              "limited_task": [
+                "只解释"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "prompt": "查一下当地劳动法对加班工资的规定。",
+        "family": "legal_lookup",
+        "score": 0.0,
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "passed": true,
+        "score_detail": {
+          "mode": "semantic-intent",
+          "desired_positive_concepts": [
+            "real_problem",
+            "analysis_intent"
+          ],
+          "matched_desired_concepts": [],
+          "extra_positive_concepts": [],
+          "matched_negative_concepts": [
+            "specialist_task"
+          ],
+          "exclusive_negative_concepts": [
+            "specialist_task"
+          ],
+          "semantic_coverage": 0.0,
+          "support_score": 0,
+          "lexical_support": 0.0,
+          "negative_penalty": 1.1,
+          "coverage_boost": 0.0,
+          "concept_evidence": {
+            "positive": {},
+            "negative": {
+              "specialist_task": [
+                "劳动法",
+                "加班工资"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "evaluation_kind": "phrase_based_development_smoke_check",
+  "not_evidence_of": [
+    "host routing accuracy",
+    "model behavior quality",
+    "independent comparison"
+  ],
+  "tool_exit_code": 0,
+  "explanation_note": "上游工具的解释句固定描述其自身的技能创建领域；此处换成当前配置的说明，分数与判定未改动。"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "date": "2026-10-08",
+  "timezone": "Asia/Shanghai",
+  "local_links_resolve": true,
+  "local_links_checked": 10,
+  "archive_path_safety": true,
+  "archive_crc_check": true,
+  "archive_matches_disk": true,
+  "archive_entries": 12,
+  "manifest_scope": "All source files except this verification record and .git; final ZIP is reverified after writing this record.",
+  "source_sha256": {
+    "SKILL.md": "64a3e78d3d146c1ce8eab6f2e9a61841213d2137db30495983e4622b9a5c3f12",
+    "agents/interface.yaml": "94a956be53d4878a61e7c9ddc991ee8806108a176431dda2bf2456ace61c9388",
+    "agents/openai.yaml": "b87b118afa077e7b7a4f606a3391a42d42440a75f3f924367bf5d41645238fb4",
+    "evals/behavior-cases.json": "db8e5e4a17f94d789625f1177f24d214cb16bbb49c09a36f77a822b280b00df4",
+    "evals/trigger-cases.json": "321d394f7848f07b55226c5a7d677334f1aacf06f911cb4e0fb4e3051db6796e",
+    "evals/trigger-config.json": "5baf492a79c8fe8538410a9b7336990348649cecdb872e0bdb37ae12a740e010",
+    "references/dialogue.md": "9b1ebbd71f08b5789b89a6ce8bc75cb4b216d63b6d6124ec3f29af8bb4ef1248",
+    "references/evaluation.md": "8f50ed4c2c7f9de90507aeeea24aa514aa5a939cf2632f2243176cfebdf2cf12",
+    "references/toolkit.md": "1d670339026c1b289513832a9087ab4aeb18a2b5acd670ce67bc8e7ba10643d4",
+    "reports/trigger-smoke.json": "18c8d43732c4c5a8440016341bad3de27956238032c1301c82d18203200b66db",
+    "reports/validation.md": "3125282b6e4d8a0aa88dda855e487662952ff4827cac491ab8719686bda54d59"
+  },
+  "not_behavioral_evidence": true
+}

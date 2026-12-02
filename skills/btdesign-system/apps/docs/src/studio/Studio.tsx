@@ -469,7 +469,7 @@ export function Studio({
         <div className="bt-rail-bottom">
           <a
             aria-label="GitHub 仓库"
-            href="https://github.com/BTBON9090/btdesign-system"
+            href="https://github.com/BTBON9090/btbon_skill/tree/main/skills/btdesign-system"
             target="_blank"
             rel="noreferrer"
           >

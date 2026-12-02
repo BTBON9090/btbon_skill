@@ -97,7 +97,7 @@ export function Footer() {
     <footer className="site-footer">
       <Logo small />
       <span>为每一种产品，构建共同的设计语言。</span>
-      <a href="https://github.com/BTBON9090/btdesign-system" target="_blank" rel="noreferrer">
+      <a href="https://github.com/BTBON9090/btbon_skill/tree/main/skills/btdesign-system" target="_blank" rel="noreferrer">
         GitHub <ArrowUpRight size={14} />
       </a>
       <span className="footer-version">v0.17.0 · MIT</span>

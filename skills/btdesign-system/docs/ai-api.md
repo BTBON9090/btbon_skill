@@ -4,7 +4,7 @@ BTDESIGN Studio 与 Design Lab 调用共用的服务端 API，由服务端请求
 
 ## 本地启用
 
-在仓库根目录创建 `.env`，不要提交该文件：
+在 `skills/btdesign-system/` 创建本地 `.env` 文件。
 
 ```dotenv
 DEEPSEEK_API_KEY=你的服务端密钥
@@ -146,7 +146,7 @@ Studio 的自然语言入口使用 `/api/compose`。它与主题接口共用鉴�
 
 ## 发布
 
-仓库根目录的 `api/compose.ts`、`api/generate.ts` 和 `api/health.ts` 是 Vercel Node 函数入口，与本地服务复用同一处理逻辑。在部署平台设置 `DEEPSEEK_API_KEY` 和 `LAB_API_TOKEN`。`NODE_ENV=production` 或 `VERCEL=1` 时，缺少访问令牌将关闭生成功能。
+BTDESIGN 项目目录的 `api/compose.ts`、`api/generate.ts` 和 `api/health.ts` 是 Vercel Node 函数入口，与本地服务复用同一处理逻辑。在部署平台设置 `DEEPSEEK_API_KEY` 和 `LAB_API_TOKEN`。`NODE_ENV=production` 或 `VERCEL=1` 时，缺少访问令牌将关闭生成功能。
 
 静态托管仍可使用组件、文档和手动主题编辑。要使用 AI，必须另外部署 Node API 并配置同源 `/api` 反向代理。不要把服务端密钥放进 `VITE_*` 环境变量或浏览器代码。
 

@@ -30,7 +30,7 @@ Studio 的「迁入」入口分成「带入现有风格」和「迁移现有代�
 
 ## 再生成代码清单
 
-在本仓库安装依赖后运行：
+在合集仓库的 `skills/btdesign-system/` 目录安装依赖后，从该目录运行以下命令。
 
 ```sh
 npm run migrate:audit -- /absolute/path/to/existing-app --framework react --out /absolute/path/to/new-report-directory

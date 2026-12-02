@@ -4,7 +4,7 @@
 
 ## 构建与交付产物
 
-在仓库根目录使用 Node.js 22.12 或更高版本：
+从合集仓库根目录进入 `skills/btdesign-system/`，使用 Node.js 22.12 或更高版本运行以下命令。下文的产物路径均相对于该项目目录。
 
 ```sh
 npm ci
@@ -27,19 +27,19 @@ BTDESIGN 使用独立子域名 `design.btbon.cn`，保留 `www.btbon.cn` 的个�
 
 首次上线记录（v0.1，2026-11-10）：
 
-- 已创建 EdgeOne 项目 `btdesign`（项目 ID：`makers-ltsnqerkhnbf`），连接本仓库的 `main` 分支。
-- 已发布部署 `dp6pg47jjowu`，对应提交 [`79c4ff9`](https://github.com/BTBON9090/btdesign-system/commit/79c4ff9)；同一提交的 [GitHub CI](https://github.com/BTBON9090/btdesign-system/actions/runs/42780783478) 已全部通过。
+- 已创建 EdgeOne 项目 `btdesign`（项目 ID：`makers-ltsnqerkhnbf`），当时连接原独立仓库 `BTBON9090/btdesign-system` 的 `main` 分支。
+- 已发布部署 `dp6pg47jjowu`，对应提交 [`79c4ff9`](https://github.com/BTBON9090/btbon_skill/commit/79c4ff9)；同一提交的 GitHub CI（原仓运行编号 42780783478） 已全部通过。
 - DNSPod 中新增 `design` 的 CNAME：`design.btbon.cn.pages.dnsoe6.com`，TTL 600。免费证书使用自动验证、自动续签。权威 DNS、公网 HTTPS 与浏览器访问均已验证。
 - 首页及 Studio 静态资源、`/api/health`、三个组件安装包均返回 HTTP 200；安装包内的所有文件与本地分发内容一致。React / Vue 预览、主题切换及组件文档导航通过浏览器检查，未出现脚本错误。发布截图见 [production.png](previews/production.png)。
 - `www.btbon.cn` 原作品集保持可访问，其部署与 DNS 记录未改动。
 - 生产环境的自动部署开关默认开启，但本次 Git 推送未出现在自动构建列表，最新版本通过控制台“新建部署 → main”发布。后续更新需确认平台是否实际创建新部署；未出现时使用该手动入口，不能只凭开关开启认定代码已上线。
 - DeepSeek 服务端密钥和生产访问令牌尚未配置，真实 AI 调用未启用。手动编辑、组件预览与项目导出不依赖模型密钥。
 
-仓库根目录的 `edgeone.json` 设置安装、构建与输出目录，并选择 Node 22.21.1。函数时限使用当前构建器要求的 `cloudFunctions.maxDuration: 40`，已替换弃用的 `cloudFunctions.nodejs.maxDuration`。平台预装版本以 [EdgeOne 构建指南](https://pages.edgeone.ai/document/build-guide) 为准；不要使用不满足 Vite 要求的 Node 22.11。
+BTDESIGN 项目目录中的 `edgeone.json` 设置安装、构建与输出目录，并选择 Node 22.21.1。函数时限使用当前构建器要求的 `cloudFunctions.maxDuration: 40`，已替换弃用的 `cloudFunctions.nodejs.maxDuration`。平台预装版本以 [EdgeOne 构建指南](https://pages.edgeone.ai/document/build-guide) 为准；不要使用不满足 Vite 要求的 Node 22.11。
 
-从 GitHub 导入本仓库时：
+从 GitHub 导入合集仓库时，使用以下配置。
 
-1. 选择 `BTBON9090/btdesign-system` 的 `main` 分支，根目录为仓库根目录。
+1. 选择 `BTBON9090/btbon_skill` 的 `main` 分支，构建根目录设为 `skills/btdesign-system`。
 2. 使用 `npm ci`、`npm run build`，静态输出 `apps/docs/dist`，保留默认根路径 `/`。
 3. `/cloud-functions/api/` 中的三个 Node Functions 入口提供 `/api/health`、`/api/compose`、`/api/generate`；不能只把 Vercel `api/` 当作 EdgeOne 的函数目录。
 4. 先验证平台提供的项目 URL，再绑定 `design.btbon.cn`，按平台返回的实际 CNAME 与验证记录配置 DNS；不要猜测 CNAME 值。
@@ -51,8 +51,8 @@ Cloud Functions 适配器复用同一套输入校验、生产认证、超时与�
 
 ## 方案一：Vercel
 
-1. 在 Vercel 导入 [BTBON9090/btdesign-system](https://github.com/BTBON9090/btdesign-system)。
-2. **Root Directory 选择仓库根目录**，不要选 `apps/docs`。这样 npm workspaces、组件包与根目录 `api/` 都会参与构建。
+1. 在 Vercel 导入 [BTBON9090/btbon_skill](https://github.com/BTBON9090/btbon_skill)。
+2. **Root Directory 设为 `skills/btdesign-system`**。该目录包含 npm workspaces、组件包与 Vercel 函数入口 `api/`。
 3. 使用 `vercel.json` 中的配置：Framework 为 Other，安装命令 `npm ci`，构建命令 `npm run build`，输出目录 `apps/docs/dist`。Node.js 选择 22.x 或满足仓库要求的更新受支持版本。
 4. 若启用 AI，在对应部署环境配置 `DEEPSEEK_API_KEY` 与 `LAB_API_TOKEN`；可选配置 `AI_MODEL`、`AI_BASE_URL`。Preview 与 Production 环境应分别确认变量。
 5. 部署后检查首页、`/#/lab`、安装包下载和 `/api/health`。`configured: true` 仅证明配置齐全，仍需一次真实生成验证密钥和额度。
@@ -79,7 +79,7 @@ BASE_PATH=/design-system/ VITE_API_BASE_URL=/design-system/api npm run build
 
 ### Node API
 
-在服务器保留该仓库和安装依赖，完成构建后，将 `.env.example` 复制为 `.env` 并在服务器填写密钥和访问令牌。然后运行：
+在服务器上的 `skills/btdesign-system/` 安装依赖并构建。将该目录的 `.env.example` 复制为 `.env`，填写密钥和访问令牌，再从同一目录启动 API。
 
 ```sh
 NODE_ENV=production npm run start --workspace=@btdesign/api
@@ -127,6 +127,6 @@ location /design-system/ {
 
 保留上一个构建对应的 Git commit 和部署版本。静态网站回退时恢复同一版本的完整 `dist`；API 也回退到兼容的源码版本。企业主题应保存 JSON、CSS 与组件版本的对应关系，避免主题配置与安装包不同步。
 
-GitHub Actions 配置位于 `.github/workflows/ci.yml`，使用锁文件安装依赖后运行测试、构建和 API 入口类型检查，测试不会调用真实模型。工作流方式参考 [GitHub Node.js CI 文档](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)。
+合集根目录的 `.github/workflows/btdesign-system-ci.yml` 对本项目的变更执行检查。它使用 `skills/btdesign-system/package-lock.json` 安装依赖，然后从项目目录运行测试、构建、API 入口类型检查与组件包验证。工作流方式参考 [GitHub Node.js CI 文档](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)。
 
 本仓库提供 MIT 许可的原创代码。网站上线并不等于组件已发布到 npm；公开发布包前，还需确认 npm scope 所有权、包名、版本和依赖许可。

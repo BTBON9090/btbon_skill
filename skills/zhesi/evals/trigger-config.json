@@ -1,0 +1,26 @@
+{
+  "purpose": "Transparent phrase-based smoke check only; not a semantic model or host router.",
+  "fallback_positive_concepts": ["real_problem", "analysis_intent"],
+  "positive_concepts": {
+    "real_problem": {
+      "weight": 1.0,
+      "phrases": ["现实", "同事", "职场", "朋友", "关系", "越界", "拒绝", "职业", "选择", "公平", "责任", "workplace", "relationship", "decision", "zhesi"]
+    },
+    "analysis_intent": {
+      "weight": 1.0,
+      "phrases": ["分析", "该怎么办", "如何", "权衡", "梳理", "复盘", "学会", "判断", "建议", "analyze", "help me decide", "reason through", "zhesi"]
+    }
+  },
+  "negative_concepts": {
+    "limited_task": {
+      "weight": 1.1,
+      "exclusive": true,
+      "phrases": ["只给我一句", "不要分析", "不做分析", "只提取", "只解释", "不需要讨论", "翻译", "润色", "学术综述", "数学题"]
+    },
+    "specialist_task": {
+      "weight": 1.1,
+      "exclusive": true,
+      "phrases": ["诊断", "人格障碍", "劳动法", "加班工资", "diagnose"]
+    }
+  }
+}

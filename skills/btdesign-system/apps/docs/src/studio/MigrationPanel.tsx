@@ -211,7 +211,7 @@ export function MigrationPanel({ onImportTheme, onClose, notify }: MigrationPane
             <div>
               <h3>在本地生成审计报告</h3>
               <p>
-                在下载的 BTDESIGN 仓库根目录运行 <code>npm install</code> 后执行以下命令。将{' '}
+                在合集仓库的 <code>skills/btdesign-system/</code> 目录运行 <code>npm ci</code>，再执行以下命令。将{' '}
                 <code>/path/to/app</code>{' '}
                 替换为业务项目的绝对路径；路径包含空格时用引号包裹。输出目录需使用尚未生成过报告的位置。
               </p>
