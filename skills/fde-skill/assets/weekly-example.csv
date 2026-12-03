@@ -1,0 +1,13 @@
+period,scope,metric,value,unit,source
+W1,客服一组,eligible,50,task,工单台账（虚构）
+W1,客服一组,used,20,task,采用记录（虚构）
+W2,客服一组,eligible,80,task,工单台账（虚构）
+W2,客服一组,used,44,task,采用记录（虚构）
+W2,客服一组,old_count,10,task,同类工单对照记录（虚构）
+W2,客服一组,old_elapsed,240,min,同类工单对照记录（虚构）
+W2,客服一组,new_count,10,task,同类工单对照记录（虚构）
+W2,客服一组,new_elapsed,180,min,同类工单对照记录（虚构）
+W2,客服一组,pairs,10,task,同单配对演练（虚构）
+W2,客服一组,old_labor,120,person-min,同单配对演练（虚构）
+W2,客服一组,new_labor,90,person-min,同单配对演练（虚构）
+W2,客服一组,hourly_rate,120,CNY/hour,业务方估计费率（虚构）
