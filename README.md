@@ -5,7 +5,7 @@
 | 技能 | 用途 | 示例 |
 | --- | --- | --- |
 | [智能体可靠性工程](skills/agent-reliability/README.md) | 设计工具调用流程，排查重复执行、错误交接和循环失控，并为发布建立可复核的评估。 | `$agent-reliability` 退款请求超时后，怎样验证重试只会退一次？ |
-| [FDE 企业交付与职业教练](skills/fde-skill/README.md) | 帮助 FDE 发掘企业需求、设计和评估 AI 试点、推动采用与提高个人竞争力。 | `$fde-skill` 试点使用率很低，如何判断问题并决定是否扩张？ |
+| [FDE 企业交付与职业教练](skills/fde-skill/README.md) | 用具体案例和逐轮追问发掘企业需求，定位交付卡点，给出试点、扩张或职业成长的下一步。 | `$fde-skill` 试点使用率很低，如何判断问题并决定是否扩张？ |
 | [哲思](skills/zhesi/README.md) | 运用哲学与社会科学梳理现实困惑，区分事实、解释与价值判断，形成可以尝试和调整的行动。 | `$zhesi` 两份工作分别满足收入和成长，我该怎样比较？ |
 | [BTDESIGN 设计系统](skills/btdesign-system/README.md) | 用现有设计变量、React / Vue 3 组件和场景构建界面，或把已有界面迁入 BTDESIGN。目录内包含 Studio 和组件库完整源码。 | `$btdesign-system` 用 Vue 3 的现成组件搭一个可筛选的成员列表。 |
 
