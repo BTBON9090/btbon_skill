@@ -16,4 +16,4 @@
 | 诊断重复操作、交接丢失或循环超支 | 首个可观察的偏差、待核实的原因和最小修复 |
 | 更换模型或准备上线 | 业务结果和调用轨迹断言，以及判断能否发布还缺哪些证据 |
 
-[技能入口](SKILL.md) · [运行控制](references/runtime.md) · [评估与发布](references/evaluation.md)
+[技能入口](SKILL.md) · [风险定位](references/risk-mapping.md) · [故障诊断](references/incident-diagnosis.md) · [运行控制](references/runtime.md) · [评估与发布](references/evaluation.md) · [技能行为评估](evals/README.md)
