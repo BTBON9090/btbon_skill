@@ -10,4 +10,6 @@
 
 ## 资料范围
 
-技能结合了 Anthropic FDE 路径公开课纲、已阅读的公开课节和原创实践工作表。伙伴平台需要登录的完整课节未纳入本次阅读，详见[课程学习笔记](references/course-notes.md)。实际客户数据、指标及行业法规需要按项目核实。
+技能结合了 Anthropic FDE 路径公开课纲、已阅读的公开课节和原创实践工作表。伙伴平台需要登录的完整课节未纳入本次阅读，详见[课程学习笔记](references/course-notes.md)和[公开课逐节笔记](references/deep-notes.md)。实际客户数据、指标及行业法规需要按项目核实。
+
+[三个场景的作者自检记录](evals/scenario-review.md)包括 FDE 入门、低采用率与 ROI 判断。
