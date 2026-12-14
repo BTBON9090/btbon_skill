@@ -1,0 +1,4 @@
+interface:
+  display_name: "驾驶模拟 · 实车与赛道重建"
+  short_description: "从白模三视图与多角度校形，到电影感材质、动态路面、车辆声效与移动端驾驶验收"
+  default_prompt: "请用 $driving-sim-craft 根据实车或场地参考精细重建。涉及车身时主动提取白模三视图和斜视图校形，再打磨材质、动态效果与实际驾驶表现。"

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>实车与白模 · 同机位对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1920px;background:#12161a;color:#eef2f5;font:15px/1.65 system-ui,sans-serif;padding:1.5vw}header,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between}h1{font-size:22px;margin:0}p{margin:.6em 0}label,button,input,select{font:inherit;color:inherit}
+button,select,input[type=text],.file{background:#242c32;border:1px solid #44515c;border-radius:6px;padding:5px 10px}button,.file,select{cursor:pointer}button:hover,button:focus-visible,.file:hover{border-color:#3ccfba}
+input{vertical-align:middle;accent-color:#3ccfba}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{color:#102424;background:#4fd7bf}
+#pane{overflow:auto;max-height:68vh;background:#20262c;border:1px solid #56616a;border-radius:6px;margin:12px 0}canvas{display:block;width:100%;cursor:crosshair}
+.mute,small{color:#b4c0cd}.file{max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file input{width:1px;position:absolute;opacity:0}.file:focus-within{outline:2px solid #4fd7bf}
+#tip{color:#80ded0;min-height:1.65em}li{font-variant-numeric:tabular-nums}ol{margin:4px 0}
+</style>
+<header><h1>实车与白模　<span class="mute">同机位对照</span></h1><div class="row">
+<label class="file"><span id="aName">① 选择实车图</span><input id="aFile" type="file" accept="image/*"></label>
+<label class="file"><span id="bName">② 选择模型图</span><input id="bFile" type="file" accept="image/*"></label>
+</div></header>
+<p class="mute">先在 Blender 匹配焦距、俯仰、偏航与距离。选两处相隔较远、没有争议的硬点，依次点两图中的同一位置。用第三处独立硬点检验配准，再量有疑问的边线。仅平移、旋转和等比缩放。</p>
+<nav id="modes"><button data-mode="pair" aria-pressed="true">并排</button><button data-mode="mix">叠加</button><button data-mode="wipe">滑动分界</button><button data-mode="a">实车</button><button data-mode="b">模型</button>
+<label>模型比例或分界 <input type="range" min="0" max="100" value="50" id="alpha"></label>
+<label>缩放 <select id="zoom"><option value="1">适配</option><option value="1.5">150%</option><option value="2">200%</option><option value="4">400%</option></select></label>
+<label><input type="checkbox" checked id="marks">显示标记</label></nav>
+<div id="pane"><canvas id="screen" width="1200" height="430" aria-label="左为实车，右为模型。先点左图再点右图"></canvas></div>
+<div class="row"><button id="undo">撤回上一点</button><button id="clear">清除配准</button><input type="text" id="note" placeholder="本点说明，如右灯角上挑" aria-label="本点说明"><button id="save">导出测点 JSON</button></div>
+<p id="tip" role="status"></p><ol id="points"></ol>
+<small>青色为实车，橙色为模型。偏移量从实车点指向模型点，采用实车原图像素，向右和向下为正。测点代表投影差，不能直接换算为毫米或内凹深度。文件只在本机打开。切换图片前先保存测点。</small>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), canvas=el('screen'), ctx=canvas.getContext('2d');
+const pictures=[null,null],files=['',''],pairs=[];
+let pending=null,mode='pair',w=600,h=430,ref,fit,error='';
+const pos=(M,p)=>[M[0]*p[0]-M[1]*p[1]+M[2],M[1]*p[0]+M[0]*p[1]+M[3]];
+const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]];
+function inverse([a,b,x,y],p){let d=a*a+b*b;return pos([a/d,-b/d,0,0],sub(p,[x,y]))}
+function solve(a,b,c,d){
+ const [u,v]=sub(c,a),[s,t]=sub(d,b),den=s*s+t*t;
+ if(den<1||u*u+v*v<1)return null;
+ const m=(s*u+t*v)/den,n=(s*v-t*u)/den;
+ return [m,n,a[0]-m*b[0]+n*b[1],a[1]-n*b[0]-m*b[1]];
+}
+function size(img){const k=Math.min(w/img.width,h/img.height);return [k,0,(w-img.width*k)/2,(h-img.height*k)/2]}
+function mapB(p){return fit?pos(ref,pos(fit,p)):pos(size(pictures[1]),p)}
+function diff(row){return sub(pos(fit,row.b),row.a).map(v=>+v.toFixed(2))}
+function draw(i,x,opacity=1,limit=w){
+ const pic=pictures[i];if(!pic)return;
+ ctx.save();ctx.translate(x,0);ctx.beginPath();ctx.rect(0,0,limit,h);ctx.clip();
+ const [s,r,tx,ty]=i===0||fit?ref:size(pic);
+ ctx.transform(s,r,-r,s,tx,ty);
+ if(i===1&&fit){const [a,b,x0,y0]=fit;ctx.transform(a,b,-b,a,x0,y0)}
+ ctx.globalAlpha=opacity;ctx.drawImage(pic,0,0);ctx.restore()
+}
+function pin(p,i,id){
+ ctx.save();ctx.translate(p[0]+(mode==='pair'?w*i:0),p[1]);ctx.lineWidth=3;ctx.strokeStyle='#10171b';ctx.fillStyle=i?'#ffad66':'#56f4dd';ctx.beginPath();ctx.arc(0,0,6,0,Math.PI*2);ctx.stroke();ctx.fill();ctx.font='bold 21px system-ui';ctx.strokeText(id,9,i?21:-6);ctx.fillText(id,9,i?21:-6);ctx.restore()
+}
+function render(){
+ const valid=pictures.every(Boolean);
+ fit=pairs.length>=2?solve(pairs[0].a,pairs[0].b,pairs[1].a,pairs[1].b):null;
+ if(!fit)mode='pair';
+ for(const b of document.querySelectorAll('[data-mode]')){
+  b.disabled=!fit&&b.dataset.mode!=='pair';b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+ }
+ const a=pictures[0];w=valid?Math.min(4096,Math.max(1600,a.width)):850;
+ h=valid?Math.round(w*Math.min(1.6,Math.max(.38,a.height/a.width))):490;
+ canvas.width=w*(mode==='pair'?2:1);canvas.height=h;canvas.style.width=el('zoom').value*100+'%';
+ ref=a?size(a):null;
+ ctx.fillStyle='#20262c';ctx.fillRect(0,0,canvas.width,h);
+ const f=Number(el('alpha').value)/100;
+ if(mode!=='b')draw(0,0);
+ if(mode!=='a')draw(1,mode==='pair'?w:0,mode==='mix'?f:1,mode==='wipe'?w*f:w);
+ if(mode==='pair'||mode==='wipe'){ctx.fillStyle='#e0f1f6';ctx.fillRect(mode==='pair'?w:w*f,0,2,h)}
+ if(mode==='pair'){
+  for(let i=0;i<2;i++){ctx.fillStyle='#10171be6';ctx.fillRect(i*w+12,12,100,44);ctx.fillStyle=i?'#ffad66':'#56f4dd';ctx.font='24px system-ui';ctx.fillText(i?'B 模型':'A 实车',i*w+22,43)}
+ }
+ const list=el('points');list.replaceChildren();
+ pairs.forEach((row,id)=>{
+  const A=pos(ref,row.a),B=mapB(row.b);
+  if(el('marks').checked){
+   if(mode==='mix'&&id>=2){ctx.strokeStyle='#ffdf88';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke()}
+   if(mode!=='b')pin(A,0,id+1);if(mode!=='a')pin(B,1,id+1)
+  }
+  const entry=document.createElement('li');entry.textContent=(row.note||'未命名')+'　'+(id<2?'配准基点，不能作为精度证据':'模型偏移 (X, Y) = '+diff(row).join(', ')+' px');list.append(entry)
+ });
+ if(pending&&mode==='pair')pin(pos(ref,pending),0,pairs.length+1);
+ const status=!valid?'请选择两张图片。':mode!=='pair'?'返回并排模式可继续测量。':(pending?'请在右图点击对应点。':'请在左图标出'+(pairs.length<2?'配准基点 '+(pairs.length+1):'独立检查点 '+(pairs.length+1))+'。');
+ el('tip').textContent=error||status+(fit?'　模型等比缩放 '+Math.hypot(fit[0],fit[1]).toFixed(4)+'，旋转 '+(Math.atan2(fit[1],fit[0])*180/Math.PI).toFixed(2)+'°':'');
+ el('save').disabled=!fit;el('undo').disabled=!pending&&!pairs.length;
+}
+function reset(){pending=null;mode='pair';pairs.length=0;error='';render()}
+for(const [i,key] of ['a','b'].entries())el(key+'File').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const pic=new Image(),url=URL.createObjectURL(file);pic.src=url;
+ try{await pic.decode();pictures[i]=pic;files[i]=file.name;el(key+'Name').textContent=(i?'模型　':'实车　')+file.name;reset()}
+ catch{error='无法解码此图，请选用 PNG、JPEG 或 WebP。';render()}
+ finally{URL.revokeObjectURL(url)}
+};
+canvas.onclick=e=>{
+ if(!pictures.every(Boolean)||mode!=='pair')return;
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*h/r.height;
+ const side=x>=w?1:0;error='';
+ if(side!==Number(!!pending)){error=side?'请先点左图实车。':'请点右图模型对应点，或撤回上一点。';return render()}
+ const p=side?(fit?inverse(fit,inverse(ref,[x-w,y])):inverse(size(pictures[1]),[x-w,y])):inverse(ref,[x,y]);
+ if(p[0]<0||p[1]<0||p[0]>pictures[side].width||p[1]>pictures[side].height){error='测点必须落在图片范围内。';return render()}
+ if(!side)pending=p;
+ else if(pairs.length===1&&!solve(pairs[0].a,pairs[0].b,pending,p)){error='两个基点重合。请撤回并换较远的点。'}
+ else {pairs.push({a:pending,b:p,note:el('note').value});pending=null;el('note').value=''}
+ render()
+};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;error='';render()};
+for(const id of ['alpha','zoom','marks'])el(id).oninput=render;
+el('clear').onclick=reset;
+el('undo').onclick=()=>{if(pending)pending=null;else if(pairs.length){const p=pairs.pop();pending=p.a;el('note').value=p.note}mode='pair';error='';render()};
+el('save').onclick=()=>{
+ const data={files,units:'reference pixels, right and down positive',referenceSize:[pictures[0].width,pictures[0].height],modelSize:[pictures[1].width,pictures[1].height],modelToReference:{matrix:[[fit[0],-fit[1],fit[2]],[fit[1],fit[0],fit[3]]]},points:pairs.map((p,i)=>({...p,anchor:i<2,residual:i<2?null:diff(p)}))};
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download='view-points.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+};
+render()
+</script>
+</html>
