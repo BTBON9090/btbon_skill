@@ -1,6 +1,6 @@
 ---
 name: driving-sim-craft
-description: 用于 Blender 实车参数化建模、白模比对、模块化厚度与开合、车内材质、光影和顶级电影级驾驶画面。覆盖理想 L9 Livis、红牛 F1 RB22、福特 Focus RS RX、综合试验场、纽北、蒙特卡洛、瑞典、芬兰、卫城，以及拉力赛道重建、雪堆与车辙、驾驶室内英雄镜头、摄影车、回放导出、Three.js 和移动端画质性能验收。
+description: 用于 Blender 实车参数化建模、白模比对、模块化厚度与开合、车内材质、光影和顶级电影级驾驶画面。覆盖理想 L9 Livis、红牛 F1 RB22、福特 Focus RS RX、综合试验场、纽北、蒙特卡洛、瑞典、芬兰、卫城、瓜纳华托和波尔图，以及车门铰链、飞石、独立轮辐、重撞烟火、拉力赛道重建、雪堆与车辙、驾驶室内英雄镜头、摄影车、回放导出、Three.js 和移动端画质性能验收。
 ---
 
 # 驾驶模拟与高精度车辆
@@ -14,6 +14,7 @@ description: 用于 Blender 实车参数化建模、白模比对、模块化厚�
 | 理想 L9 Livis、封闭 SUV、红牛 RB22、方程式 | [曲面方程、分件、标定与失误](references/vehicles-livis-rb22.md) · [白模校形](references/body-review.md) · [实体与开合](references/vehicle.md) |
 | 福特 Focus RS RX #43、拉力与街道两版 | [裸车控制线、翼座配准、风道射线、开合与眼点](references/focus-rx43.md) |
 | 综合驾驶试验场、纽北、蒙特卡洛、瑞典、芬兰、卫城 | [逐图取材、建路、碰撞与验收点](references/courses.md) · [场景与工坊](references/stage.md) · [天气与路面](references/weather-road.md) |
+| 城市短赛段、石铺与积水、门铰链、轮辐与飞石、严重碰撞 | [城市重构、分路面标定、快门积分、脱落和烟火](references/city-and-impact.md) |
 | 看起来像 CG、车内太黑、投影跳动、回放与导出 | [灯光与车漆](references/film.md) · [景别、驾驶室内英雄镜头与切镜](references/cinematography.md) · [操控与声音](references/drive.md) |
 
 **电影级以一整段动作验收。** 同一输入保留白模、材质、游戏实驾、回放和解码帧。开场远景认地形，中景读车身受力，近景看轮、漆和接触，驾驶室内看弯心和仪表。英雄镜头必须有可独立选择的驾驶眼点，验证车外 → 车内 → 车外、倒拖与导出。镜头效果不能掩盖形体、遮挡、时间和路面错误。
