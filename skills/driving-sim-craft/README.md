@@ -2,6 +2,10 @@
 
 `$driving-sim-craft` 用于实车建模、局部修形和驾驶模拟验收。可以从一张暴露问题的照片开始，也可以从 Blender 工程追到游戏实际加载的 GLB，逐层定位偏差。
 
+## 从输入到成片
+
+先按[制作流程](references/production.md)锁定基准、选工具和机位。封闭车身与开放座舱看 [Livis / RB22](references/vehicles-livis-rb22.md)，宽体和双版本看 [Focus RS RX](references/focus-rx43.md)。[六处场地](references/courses.md)覆盖综合驾驶试验场、纽北、图里尼、瑞典、芬兰和卫城。[摄影与回放](references/cinematography.md)说明如何从车外切入驾驶室内英雄镜头、核对动感和导出。
+
 ## 五项重点验收
 
 [核心标准与返工条件](SKILL.md)覆盖参数化曲面规整度、全车实体厚度、完全模块化、真实车漆和全场景电影感。白模关掉贴图后要经得起斜看和剖切。开门、开盖后要看得到内板与舱体。进入驾驶位，光影、空气微粒和镜头炫光要随车辆运动与遮挡自然变化。
@@ -28,6 +32,8 @@
 | 车辙、飞溅、悬挂、转角、音效和路书 | [地表与天气](references/weather-road.md) · [驾驶与声音](references/drive.md) |
 
 ## 随附工具
+
+- [装配与同机位渲染](scripts/inspect_assembly.py) 在 Blender 后台按连通壳记录拓扑和有向体积，可选输出实材质与白模对照。
 
 - [白模出图](scripts/whitebody_views.py) 通过 Blender 后台运行，默认输出五张正交图和八张透视图。可复用相机、输出反射条纹与截面。先看[运行示例与坐标约定](references/body-review.md#views)。
 - [实车与白模对照页](scripts/compare_views.html) 下载后用本地浏览器打开。先在 Blender 匹配透视，再用两对基准点等比对齐，用独立测点查误差。支持并排、叠加、滑动分界和 JSON 导出。测得的是图像像素差。
